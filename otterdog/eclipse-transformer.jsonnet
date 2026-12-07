@@ -46,6 +46,19 @@ orgs.newOrg('technology.transformer', 'eclipse-transformer') {
       workflows+: {
         default_workflow_permissions: "write",
       },
+      actions_policies: [
+        orgs.newRepoActionsPolicy('dependabot_merge') {
+          include_workflows: [
+            ".github/workflows/dependabot_merge.yaml"
+          ],
+          allowed_actors: [
+            "@dependabot[bot]"
+          ],
+          allowed_events: [
+            "pull_request_target"
+          ],
+        },
+      ],
       environments: [
         orgs.newEnvironment('github-pages') {
           branch_policies+: [
